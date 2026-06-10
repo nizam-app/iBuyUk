@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order Details - Admin Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#004ac6",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-fixed": "#191c1e",
+                      "on-tertiary": "#ffffff",
+                      "surface-dim": "#d2d9f4",
+                      "surface-container-highest": "#dae2fd",
+                      "on-primary": "#ffffff",
+                      "inverse-surface": "#283044",
+                      "tertiary": "#525657",
+                      "on-surface-variant": "#434655",
+                      "surface-container-low": "#f2f3ff",
+                      "on-primary-fixed": "#00174b",
+                      "inverse-primary": "#b4c5ff",
+                      "on-error": "#ffffff",
+                      "on-background": "#131b2e",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "tertiary-container": "#6b6e70",
+                      "secondary": "#006c49",
+                      "surface-container": "#eaedff",
+                      "surface": "#faf8ff",
+                      "on-secondary-fixed-variant": "#005236",
+                      "on-tertiary-container": "#eff1f3",
+                      "surface-variant": "#dae2fd",
+                      "surface-container-high": "#e2e7ff",
+                      "inverse-on-surface": "#eef0ff",
+                      "on-error-container": "#93000a",
+                      "secondary-container": "#6cf8bb",
+                      "primary-fixed": "#dbe1ff",
+                      "outline": "#737686",
+                      "secondary-fixed-dim": "#4edea3",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#c3c6d7",
+                      "surface-tint": "#0053db",
+                      "surface-bright": "#faf8ff",
+                      "primary-container": "#2563eb",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "on-surface": "#131b2e",
+                      "on-secondary-container": "#00714d",
+                      "tertiary-fixed": "#e0e3e5",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-secondary-fixed": "#002113",
+                      "on-primary-container": "#eeefff",
+                      "error-container": "#ffdad6",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "background": "#faf8ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "stack-md": "16px",
+                      "container-max": "1200px",
+                      "unit": "8px",
+                      "stack-sm": "8px",
+                      "margin-desktop": "40px",
+                      "stack-lg": "32px",
+                      "margin-mobile": "20px"
+              },
+              "fontFamily": {
+                      "headline-sm": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                      "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                      "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                      "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                      "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                      "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom scrollbar for better UI */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c3c6d7; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #737686; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary/20">
+<!-- TopNavBar -->
+<nav aria-label="Top Navigation" class="full-width h-16 sticky top-0 z-40 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md shadow-sm dark:shadow-none flex justify-between items-center w-full px-margin-desktop ml-64">
+<div class="flex items-center gap-stack-md w-full max-w-md">
+<!-- Search bar on_left as per JSON -->
+<div class="relative w-full">
+<span aria-hidden="true" class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-2 pl-10 pr-4 text-body-md font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-shadow placeholder:text-outline-variant" placeholder="Search orders, customers, IMEIs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<!-- Trailing Icon Actions -->
+<button aria-label="Notifications" class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-variant text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors focus:ring-2 focus:ring-primary/20 focus:outline-none">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button aria-label="Help" class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-surface-variant text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors focus:ring-2 focus:ring-primary/20 focus:outline-none">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-px bg-outline-variant/50 mx-2"></div>
+<!-- Profile -->
+<button class="flex items-center gap-2 hover:bg-surface-container-high rounded-full p-1 pr-3 transition-colors focus:ring-2 focus:ring-primary/20 focus:outline-none">
+<img alt="Administrator avatar" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A professional headshot of an administrator, clean modern lighting, corporate aesthetic, matching the refined minimal UI style, subtle blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrX5rU6Q6wXPuiEYoqDmHXCGFQrT2DBBgadJlyqU55NeJnsgDWPbPlB41iody6M1dUAi4ksnuI25bU1ZUoZbpqBEUOLOYmaqSea5CkhTMxiw-w-weM0KEh0XP9plI0xEj5yI3iK-0jhL1e0E6igr3w0Tp0ju_NfE035vL3BSexVLY6nsX03_2DuG5IsPz7rLLw9q4A-fa3O_SqGdXxY1cilebfBwNz6MHjkerKXRRgiDNmMNkDq_NR_BW_eDlGs9xHDHuUWl2U25k"/>
+<span class="font-label-md text-label-md text-on-surface">Admin Console</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface dark:bg-surface-dim bg-surface-container-low dark:bg-inverse-surface flex flex-col h-full border-r border-outline-variant dark:border-outline z-50">
+<!-- Brand / Header -->
+<div class="h-16 flex items-center px-6 border-b border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 20px;">sync_alt</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-on-primary-fixed-variant leading-tight">BuybackAdmin</h1>
+<p class="font-label-sm text-label-sm text-outline">Tech Trade-in HQ</p>
+</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Sidebar Navigation" class="flex-1 py-6 px-4 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors hover:bg-surface-container-high dark:hover:bg-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/20" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary dark:text-inverse-primary bg-primary-container/10 dark:bg-primary-container font-bold border-r-4 border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" href="#">
+<span class="material-symbols-outlined fill" data-icon="inventory_2" data-weight="fill">inventory_2</span>
+<span class="font-label-md text-label-md">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors hover:bg-surface-container-high dark:hover:bg-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/20" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Pricing</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors hover:bg-surface-container-high dark:hover:bg-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/20" href="#">
+<span class="material-symbols-outlined" data-icon="devices_other">devices_other</span>
+<span class="font-label-md text-label-md">Devices</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors hover:bg-surface-container-high dark:hover:bg-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/20" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Payouts</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors hover:bg-surface-container-high dark:hover:bg-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/20" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<!-- Footer Avatar Area -->
+<div class="p-4 border-t border-outline-variant/30">
+<div class="flex items-center gap-3 px-2">
+<img alt="Admin profile" class="w-10 h-10 rounded-full border-2 border-surface-container-high" data-alt="Small circular headshot of system administrator, clean corporate lighting, fitting the minimalist admin console aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJaYFBBKNcOPc6rzQcgIaBZ4AnQjNA3BEBByW4G2Dwjd1KAa9UuymmCb0krVknn9QphGkr99iiCcFayJQbZCfAqFAX6mlyo7VIhBozESD45WhJ92PrYo02j0PYM3DJj-UQ1lf1UiVc7dOjweJrN9_A61WfkXG-1LBPMDSuLb2sgs-un94Jq8xbgMED_yZHGR3drWcl9Dfm2UX6zHuubinXqV7EUvc0qqz95Z6OIYWB8fu8rxXM5IkkQLj3bgmRk_rSPcvWBmfnMPI"/>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Admin User</p>
+<p class="font-label-sm text-label-sm text-outline truncate">admin@buyback.hq</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 p-margin-desktop min-h-screen">
+<div class="max-w-container-max mx-auto space-y-stack-lg">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-stack-md">
+<div>
+<div class="flex items-center gap-2 text-outline mb-2">
+<a class="font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Orders</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="font-label-sm text-label-sm text-on-surface">ORD-2023-8842</span>
+</div>
+<div class="flex items-center gap-4">
+<h2 class="font-display-lg text-display-lg text-on-surface">Order #8842</h2>
+<span class="px-3 py-1 bg-surface-container-highest text-primary font-label-md text-label-md rounded-full border border-primary/20 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                            In Inspection
+                        </span>
+</div>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="px-6 py-3 rounded-lg font-label-md text-label-md text-on-surface bg-surface border border-outline-variant hover:bg-surface-container-high transition-colors focus:ring-2 focus:ring-primary/20 flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+                        Contact Customer
+                    </button>
+<button class="px-6 py-3 rounded-lg font-label-md text-label-md text-on-primary bg-primary hover:bg-surface-tint transition-colors focus:ring-2 focus:ring-primary/50 flex items-center gap-2 shadow-[0_4px_20px_rgba(0,74,198,0.2)]">
+<span class="material-symbols-outlined text-[20px]">task_alt</span>
+                        Complete Inspection
+                    </button>
+</div>
+</div>
+<!-- Status Timeline -->
+<section class="bg-surface-container-lowest rounded-xl p-8 shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/20 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-primary/10">
+<div class="h-full bg-primary w-3/5 rounded-r-full"></div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6">Order Timeline</h3>
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center relative">
+<!-- Progress Line Background -->
+<div class="hidden md:block absolute top-6 left-10 right-10 h-0.5 bg-outline-variant/30 -z-10"></div>
+<!-- Step 1: Created -->
+<div class="flex flex-col items-center flex-1 w-full md:w-auto mb-6 md:mb-0">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center mb-3 shadow-[0_10px_30px_rgba(0,74,198,0.2)] ring-4 ring-surface-container-lowest">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface">Order Placed</p>
+<p class="font-label-sm text-label-sm text-outline">Oct 12, 10:42 AM</p>
+</div>
+<!-- Step 2: Shipped -->
+<div class="flex flex-col items-center flex-1 w-full md:w-auto mb-6 md:mb-0">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center mb-3 shadow-[0_10px_30px_rgba(0,74,198,0.2)] ring-4 ring-surface-container-lowest">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface">Device Sent</p>
+<p class="font-label-sm text-label-sm text-outline">Oct 13, 09:15 AM</p>
+</div>
+<!-- Step 3: Inspecting (Current) -->
+<div class="flex flex-col items-center flex-1 w-full md:w-auto mb-6 md:mb-0">
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest border-2 border-primary text-primary flex items-center justify-center mb-3 ring-4 ring-primary/10">
+<span class="material-symbols-outlined">search</span>
+</div>
+<p class="font-label-md text-label-md text-primary font-bold">In Inspection</p>
+<p class="font-label-sm text-label-sm text-outline">Oct 15, 14:30 PM</p>
+</div>
+<!-- Step 4: Payout -->
+<div class="flex flex-col items-center flex-1 w-full md:w-auto">
+<div class="w-12 h-12 rounded-full bg-surface-container text-outline flex items-center justify-center mb-3 border border-outline-variant/50 ring-4 ring-surface-container-lowest">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<p class="font-label-md text-label-md text-outline">Payout</p>
+<p class="font-label-sm text-label-sm text-outline">Pending</p>
+</div>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-md">
+<!-- Left Column (Wider) -->
+<div class="lg:col-span-8 space-y-stack-md">
+<!-- Device Specs & Condition -->
+<section class="bg-surface-container-lowest rounded-xl p-8 shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/20">
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">smartphone</span>
+                                Device Specifications
+                            </h3>
+<button class="text-primary hover:text-surface-tint font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">edit</span> Edit
+                            </button>
+</div>
+<div class="flex flex-col md:flex-row gap-8">
+<div class="w-full md:w-1/3 flex justify-center items-center bg-surface-container-low rounded-lg p-6">
+<span class="material-symbols-outlined text-[120px] text-outline-variant">phone_iphone</span>
+</div>
+<div class="w-full md:w-2/3 grid grid-cols-2 gap-y-6 gap-x-4">
+<div>
+<p class="font-label-sm text-label-sm text-outline mb-1">Model</p>
+<p class="font-body-md text-body-md text-on-surface font-semibold">iPhone 13 Pro Max</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-outline mb-1">Storage</p>
+<p class="font-body-md text-body-md text-on-surface font-semibold">256GB</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-outline mb-1">Color</p>
+<p class="font-body-md text-body-md text-on-surface font-semibold">Graphite</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-outline mb-1">Network</p>
+<p class="font-body-md text-body-md text-on-surface font-semibold">Unlocked</p>
+</div>
+<div class="col-span-2 pt-4 border-t border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-outline mb-2">Customer Stated Condition</p>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 bg-secondary-container/20 text-on-secondary-container rounded-full border border-secondary-container">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span>
+<span class="font-label-md text-label-md">Good - Minor Wear</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Inspection Results (Admin Action Area) -->
+<section class="bg-surface-container-lowest rounded-xl p-8 shadow-[0_4px_20px_rgba(15,23,42,0.05)] border-2 border-primary/20">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">fact_check</span>
+                            Inspection Findings
+                        </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<!-- Condition Check -->
+<div class="space-y-4">
+<label class="font-label-md text-label-md text-on-surface block">Actual Condition</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-3 px-2 border border-outline-variant rounded-lg text-center hover:bg-surface-container-high focus:border-primary focus:bg-primary-container/5 transition-all">
+<span class="block font-label-md text-label-md text-on-surface">Flawless</span>
+</button>
+<button class="py-3 px-2 border-2 border-primary bg-primary-container/10 rounded-lg text-center transition-all">
+<span class="block font-label-md text-label-md text-primary font-bold">Good</span>
+</button>
+<button class="py-3 px-2 border border-outline-variant rounded-lg text-center hover:bg-surface-container-high focus:border-primary focus:bg-primary-container/5 transition-all">
+<span class="block font-label-md text-label-md text-on-surface">Poor</span>
+</button>
+</div>
+</div>
+<!-- Battery Health -->
+<div class="space-y-4">
+<label class="font-label-md text-label-md text-on-surface block" for="battery-health">Battery Health (%)</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-3 px-4 text-body-md font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-shadow" id="battery-health" type="number" value="88"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 font-body-md text-outline">%</span>
+</div>
+</div>
+</div>
+<!-- Notes -->
+<div class="mb-6">
+<label class="font-label-md text-label-md text-on-surface block mb-2" for="inspection-notes">Internal Notes (Not visible to customer)</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-3 px-4 text-body-md font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-shadow resize-none" id="inspection-notes" placeholder="Add observations regarding scratches, functionality, etc." rows="3">Device matches description. Light scuffs on bottom rim near lightning port. Screen is pristine.</textarea>
+</div>
+<!-- Action Bar inside Inspection -->
+<div class="flex items-center justify-between p-4 bg-surface-container rounded-lg border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">verified</span>
+<span class="font-label-md text-label-md text-on-surface">Quote valid. No revision needed.</span>
+</div>
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant text-on-surface font-label-md text-label-md rounded-lg hover:bg-surface-container-high transition-colors">
+                                Revise Offer
+                            </button>
+</div>
+</section>
+</div>
+<!-- Right Column (Narrower) -->
+<div class="lg:col-span-4 space-y-stack-md">
+<!-- Quote Summary Card -->
+<section class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_10px_30px_rgba(15,23,42,0.08)] border border-primary/10 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -z-10"></div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6">Valuation</h3>
+<div class="space-y-4 mb-6">
+<div class="flex justify-between items-center pb-4 border-b border-outline-variant/30">
+<span class="font-body-md text-body-md text-outline">Original Quote</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">£420.00</span>
+</div>
+<div class="flex justify-between items-center pb-4 border-b border-outline-variant/30">
+<span class="font-body-md text-body-md text-outline">Adjustments</span>
+<span class="font-body-md text-body-md text-outline">£0.00</span>
+</div>
+<div class="flex justify-between items-center pt-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Final Offer</span>
+<span class="font-display-lg-mobile text-display-lg-mobile text-primary">£420.00</span>
+</div>
+</div>
+<button class="w-full py-4 rounded-xl font-label-md text-label-md text-on-primary bg-secondary hover:bg-on-secondary-fixed-variant transition-colors flex justify-center items-center gap-2 shadow-[0_4px_20px_rgba(0,108,73,0.2)]">
+<span class="material-symbols-outlined">payments</span>
+                            Mark as Paid
+                        </button>
+</section>
+<!-- Customer Info -->
+<section class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/20">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">person</span>
+                            Customer Details
+                        </h3>
+<div class="space-y-3">
+<p class="font-body-md text-body-md text-on-surface font-semibold">James Sterling</p>
+<p class="font-body-md text-body-md text-outline flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">mail</span> james.s@example.co.uk
+                            </p>
+<p class="font-body-md text-body-md text-outline flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">call</span> +44 7700 900077
+                            </p>
+<div class="pt-3 border-t border-outline-variant/30 mt-3">
+<p class="font-label-sm text-label-sm text-outline mb-1">Shipping Address</p>
+<p class="font-body-md text-body-md text-on-surface">
+                                    142 Metro Tech Lane<br/>
+                                    Floor 3, Apt 12<br/>
+                                    Manchester, M1 1AE
+                                </p>
+</div>
+</div>
+</section>
+<!-- Bank Payout Info -->
+<section class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/20">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">account_balance</span>
+                            Payout Method
+                        </h3>
+<div class="bg-surface-container rounded-lg p-4 flex items-center gap-4 border border-outline-variant/30">
+<div class="w-10 h-10 rounded bg-surface-container-lowest flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-outline">museum</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">BACS Transfer</p>
+<p class="font-label-sm text-label-sm text-outline font-mono">**** **** **42 88</p>
+<p class="font-label-sm text-label-sm text-outline font-mono mt-1">SC: 40-**-**</p>
+</div>
+</div>
+</section>
+<!-- Shipping Label -->
+<section class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/20">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">inventory</span>
+                            Shipping
+                        </h3>
+<div class="space-y-4">
+<div>
+<p class="font-label-sm text-label-sm text-outline mb-1">Tracking Number (Royal Mail)</p>
+<div class="flex items-center justify-between bg-surface-container-low p-2 rounded border border-outline-variant/30">
+<span class="font-body-md text-body-md text-on-surface font-mono">JV988273645GB</span>
+<button aria-label="Copy tracking" class="text-primary hover:text-surface-tint p-1 rounded">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2 px-3 border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span> Label
+                                </button>
+<button class="flex-1 py-2 px-3 border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">upload</span> Docs
+                                </button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</body></html>

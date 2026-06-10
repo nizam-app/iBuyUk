@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BuybackAdmin - Devices</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#004ac6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d2d9f4",
+                        "surface-container-highest": "#dae2fd",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#283044",
+                        "tertiary": "#525657",
+                        "on-surface-variant": "#434655",
+                        "surface-container-low": "#f2f3ff",
+                        "on-primary-fixed": "#00174b",
+                        "inverse-primary": "#b4c5ff",
+                        "on-error": "#ffffff",
+                        "on-background": "#131b2e",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary-container": "#6b6e70",
+                        "secondary": "#006c49",
+                        "surface-container": "#eaedff",
+                        "surface": "#faf8ff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-tertiary-container": "#eff1f3",
+                        "surface-variant": "#dae2fd",
+                        "surface-container-high": "#e2e7ff",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#6cf8bb",
+                        "primary-fixed": "#dbe1ff",
+                        "outline": "#737686",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c3c6d7",
+                        "surface-tint": "#0053db",
+                        "surface-bright": "#faf8ff",
+                        "primary-container": "#2563eb",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "on-surface": "#131b2e",
+                        "on-secondary-container": "#00714d",
+                        "tertiary-fixed": "#e0e3e5",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-secondary-fixed": "#002113",
+                        "on-primary-container": "#eeefff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "background": "#faf8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "stack-md": "16px",
+                        "container-max": "1200px",
+                        "unit": "8px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "40px",
+                        "stack-lg": "32px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .ambient-shadow { box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); }
+        .elevated-shadow { box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-surface-dim h-screen w-64 fixed left-0 top-0 hidden md:flex flex-col border-r border-outline-variant dark:border-outline z-50">
+<div class="p-6">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-on-primary-fixed-variant">BuybackAdmin</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Tech Trade-in HQ</p>
+</div>
+<div class="flex-1 overflow-y-auto py-4">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Orders</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Pricing</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-6 py-3 text-primary dark:text-inverse-primary bg-primary-container/10 dark:bg-primary-container font-bold border-r-4 border-primary scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="devices_other" data-weight="fill" style="font-variation-settings: 'FILL' 1;">devices_other</span>
+<span class="font-label-md text-label-md">Devices</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Payouts</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="p-6 border-t border-outline-variant dark:border-outline">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="Admin profile" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate administrator in a modern office environment. The lighting is bright and clean, reflecting a high-end corporate style. The individual exudes confidence and approachability, suitable for a light-mode corporate dashboard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgWZiVM-9UZkJd56XalPqr0hRg9CGSMG_oYxil6VHuAc07gG7Oxtz0oBLlowmueCRNTSakmecM_Mj2fnJs_BIaWtpLyMxLTZEluZty3By_m22tbgX-N9o6XEK2f_8HVTzF_Nae1Jp_pLFbVYOWPj_qYKda7Ci10AM4Wojj-L_xJIpRZKflwLb3g-Yld7AuhQACjZ-Ku05DGxoNvZ88oHIU1e51bt_TqNiG9j7xjzDTNEThpbDSIF1UDMIK1MAJ9ZlytrpngTSRBF0"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Admin User</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">System Administrator</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 md:ml-64 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md full-width h-16 sticky top-0 z-40 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-on-surface-variant">Admin Console</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 transition-shadow w-64" placeholder="Search devices..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors focus:ring-2 focus:ring-primary/20 rounded-full p-1">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors focus:ring-2 focus:ring-primary/20 rounded-full p-1">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden md:hidden">
+<img alt="Administrator avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmarZ6VHv2grtMjRLYG_pn60-Y4sL_Zb7zQAdOqEc_oC6YZrfLawAiWGFuvyY9r1u_2y0f9-2z2M4Jm6NpHbwKx0MBq0FSoDvHXosQuOtUaMxAdyumZX_xww-V2IGN7eRRfiUzoiIB01I0TzhxnIi_lgdFxKVHwMkRySudayrJP7-p0bePyE1ISzUUUs4Wn2AbZnsWH_wVkw_k8g3lO8af3o6Cja5EZF8PgN0eKaA_ObnDQza7Yeme68HJHveUGDetNXLhEAEzZ4I"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 overflow-y-auto bg-surface-container-low/30 p-margin-mobile md:p-margin-desktop">
+<!-- Page Header & Actions -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-stack-lg gap-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Device Management</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage supported trade-in devices and configurations.</p>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md py-[16px] px-[24px] rounded-lg flex items-center gap-2 hover:bg-surface-tint transition-colors elevated-shadow">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    Add New Device
+                </button>
+</div>
+<!-- Filters & Controls -->
+<div class="bg-surface-container-lowest p-4 rounded-xl ambient-shadow mb-stack-md flex flex-wrap gap-4 items-center justify-between border border-outline-variant/30">
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-primary-container/10 text-primary border border-primary font-label-sm text-label-sm rounded-full">All Devices</button>
+<button class="px-4 py-2 bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container font-label-sm text-label-sm rounded-full transition-colors">iPhones</button>
+<button class="px-4 py-2 bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container font-label-sm text-label-sm rounded-full transition-colors">iPads</button>
+<button class="px-4 py-2 bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container font-label-sm text-label-sm rounded-full transition-colors">MacBooks</button>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sort by:</span>
+<select class="bg-surface border border-outline-variant rounded-md py-1.5 pl-3 pr-8 font-label-sm text-label-sm focus:ring-primary focus:border-primary">
+<option>Newest First</option>
+<option>Model (A-Z)</option>
+<option>Status</option>
+</select>
+</div>
+</div>
+<!-- Devices List (Table Layout as requested for admin view, styled cleanly) -->
+<div class="bg-surface-container-lowest rounded-xl ambient-shadow border border-outline-variant/30 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm border-b border-outline-variant/50">
+<th class="py-4 px-6 font-semibold w-16">Image</th>
+<th class="py-4 px-6 font-semibold">Series</th>
+<th class="py-4 px-6 font-semibold">Model Name</th>
+<th class="py-4 px-6 font-semibold">Storage Options</th>
+<th class="py-4 px-6 font-semibold">Status</th>
+<th class="py-4 px-6 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 font-body-md text-body-md text-on-surface">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-3 px-6">
+<div class="w-12 h-16 bg-surface-container rounded-md flex items-center justify-center p-1">
+<img alt="iPhone 15 Pro" class="max-h-full object-contain" data-alt="A clean, studio-lit product shot of a titanium smartphone on a pristine white background. The device represents modern secondary electronics in the UK market. The lighting is soft and even, highlighting the sleek metal edges and premium aesthetic suited for a trade-in catalog." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEeKzhs0oESeCfQdxMyEo9Ng8DH4HPokKxq56i1zXcXgTidiSuRyZXpspCHkWxOIDNJz8FYn47EiDkAzy2fQyUDKGHNqDHB4wL1dChSNuRA1L-FlwI_3xOvWq8R6R_smQmoVqpzHY4eJjYLB-Xv6BQum-DkHSj_9NAbGgfHephE9vpe-TqPz98xz3xPNTB6YlnH9GX71JQS9IMflqErqk7MXPSpi8P84EtkG_Na6v8EcKKTJFpBGxL8TYY4d-QXip-M-PG8dLPFkg"/>
+</div>
+</td>
+<td class="py-3 px-6 font-medium">iPhone 15</td>
+<td class="py-3 px-6">iPhone 15 Pro Max</td>
+<td class="py-3 px-6">
+<div class="flex gap-1 flex-wrap">
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-1 rounded">256GB</span>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-1 rounded">512GB</span>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-1 rounded">1TB</span>
+</div>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full text-xs font-medium bg-[#E6F4EA] text-[#137333]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#137333]"></span> Active
+                                    </span>
+</td>
+<td class="py-3 px-6 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors p-2">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-3 px-6">
+<div class="w-12 h-16 bg-surface-container rounded-md flex items-center justify-center p-1">
+<img alt="iPhone 15" class="max-h-full object-contain" data-alt="A high-quality product image of a standard modern smartphone against a pure white backdrop. The device is shown from the front and slightly angled. The image conveys trust and clarity, essential for a secondary electronics trade-in platform interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYN_5KD8tWjYudkk41kBh5M7ZtgMkCgtP2dy8o660nop1GKKDU6uGyLDwgaERbBRomt23Cnid-sBuLh8ynL0-OY0Is6tLCnIjDpJZo_d9AEiM7ZtDTujEjkQxvw3z6B7oO_kOV0Ruq-PGXCbtSqXdsESAMNzUSx8yx87Mk-tNsrJVYrDOlxr3rqRMEpgdQA5rmkq9yxjtM46jSAoPwsjcmuyIHJfKLU5OSD0ggZ7Gm9u0xu9_j8BB73SQVusZPmyQaIgV67B8QaEE"/>
+</div>
+</td>
+<td class="py-3 px-6 font-medium">iPhone 15</td>
+<td class="py-3 px-6">iPhone 15</td>
+<td class="py-3 px-6">
+<div class="flex gap-1 flex-wrap">
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-1 rounded">128GB</span>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-1 rounded">256GB</span>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-1 rounded">512GB</span>
+</div>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full text-xs font-medium bg-[#E6F4EA] text-[#137333]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#137333]"></span> Active
+                                    </span>
+</td>
+<td class="py-3 px-6 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors p-2">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-3 px-6">
+<div class="w-12 h-16 bg-surface-container rounded-md flex items-center justify-center p-1">
+<img alt="iPhone 14 Pro" class="max-h-full object-contain" data-alt="A professional studio photo of a previous generation premium smartphone. The phone is displayed clearly against a bright, minimalist background. The sleek design and high resolution emphasize the premium nature of the UK secondary electronics market." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5Sl4k2htcKINkfNZIFce7YFgjWaE-8uAHrl4dt0X2ItJi7WdOD7QpTLi9DZ9wDJ590uMUx0gegxe4qaOzXWokfB7jmiCd5SyDHcMLbquCYngD6cJ1NxROaXEOvzcivXiJT0KF1ipZBQJSJd9OvHM22Ruz03ThMy301cSDEoaRJ8siVwmiLMXDlvDL2A4-a7OR2r84mI-SoWO2qA6oTe8ixzJYx-bp5ELUOB5mwvACbEWxcjaoJlMv7YNICKlk_bY6BfVzoZIIfIY"/>
+</div>
+</td>
+<td class="py-3 px-6 font-medium">iPhone 14</td>
+<td class="py-3 px-6">iPhone 14 Pro</td>
+<td class="py-3 px-6">
+<div class="flex gap-1 flex-wrap">
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-1 rounded">128GB</span>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-1 rounded">256GB</span>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-1 rounded">512GB</span>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-1 rounded">1TB</span>
+</div>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full text-xs font-medium bg-[#E6F4EA] text-[#137333]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#137333]"></span> Active
+                                    </span>
+</td>
+<td class="py-3 px-6 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors p-2">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-3 px-6">
+<div class="w-12 h-16 bg-surface-container rounded-md flex items-center justify-center p-1">
+<img alt="iPhone 13" class="max-h-full object-contain" data-alt="A clean product shot of an older model smartphone in pristine condition. The background is a stark white, focusing entirely on the device. The lighting ensures all edges and details are visible, reflecting a trustworthy trade-in platform aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE7HIS1cwG9G2U9My2m6PSXbNmriGZesHf0gX7P9LMkl3pOGApJKDNcqlhXyQ4_QVArcDTyIlW0DJZYDvl7OhJJQsg8ebyzCxgwR9WRGYMxpLKEGzpWTYwRfeXfDnKC6YQY0GDD9BNfPL_d16QiTRAAnarg4Nq9Ak6hOCKA0zoT_Qj70Bynfyl2DrK9GPHqqYNvV9W3dGoNT07OOha9wlep2mjclTOuxS4jpILrDLfOlxPW2TTFc0x7nDUUlSSZ61POn5_z66xtO0"/>
+</div>
+</td>
+<td class="py-3 px-6 font-medium">iPhone 13</td>
+<td class="py-3 px-6">iPhone 13</td>
+<td class="py-3 px-6">
+<div class="flex gap-1 flex-wrap">
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-1 rounded">128GB</span>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-1 rounded">256GB</span>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-1 rounded">512GB</span>
+</div>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full text-xs font-medium bg-[#FCE8E8] text-[#C5221F]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#C5221F]"></span> Inactive
+                                    </span>
+</td>
+<td class="py-3 px-6 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors p-2">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Showing 1-4 of 42 devices</span>
+<div class="flex items-center gap-2">
+<button class="p-1 rounded bg-surface-container text-outline hover:bg-surface-container-high transition-colors" disabled="">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded bg-primary text-on-primary font-label-sm text-label-sm flex items-center justify-center">1</button>
+<button class="w-8 h-8 rounded bg-surface hover:bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center justify-center transition-colors">2</button>
+<button class="w-8 h-8 rounded bg-surface hover:bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center justify-center transition-colors">3</button>
+<span class="text-on-surface-variant px-1">...</span>
+<button class="p-1 rounded bg-surface text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

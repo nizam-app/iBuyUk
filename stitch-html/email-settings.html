@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Email Notifications Settings - BuybackAdmin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#004ac6",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-fixed": "#191c1e",
+                      "on-tertiary": "#ffffff",
+                      "surface-dim": "#d2d9f4",
+                      "surface-container-highest": "#dae2fd",
+                      "on-primary": "#ffffff",
+                      "inverse-surface": "#283044",
+                      "tertiary": "#525657",
+                      "on-surface-variant": "#434655",
+                      "surface-container-low": "#f2f3ff",
+                      "on-primary-fixed": "#00174b",
+                      "inverse-primary": "#b4c5ff",
+                      "on-error": "#ffffff",
+                      "on-background": "#131b2e",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "tertiary-container": "#6b6e70",
+                      "secondary": "#006c49",
+                      "surface-container": "#eaedff",
+                      "surface": "#faf8ff",
+                      "on-secondary-fixed-variant": "#005236",
+                      "on-tertiary-container": "#eff1f3",
+                      "surface-variant": "#dae2fd",
+                      "surface-container-high": "#e2e7ff",
+                      "inverse-on-surface": "#eef0ff",
+                      "on-error-container": "#93000a",
+                      "secondary-container": "#6cf8bb",
+                      "primary-fixed": "#dbe1ff",
+                      "outline": "#737686",
+                      "secondary-fixed-dim": "#4edea3",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#c3c6d7",
+                      "surface-tint": "#0053db",
+                      "surface-bright": "#faf8ff",
+                      "primary-container": "#2563eb",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "on-surface": "#131b2e",
+                      "on-secondary-container": "#00714d",
+                      "tertiary-fixed": "#e0e3e5",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-secondary-fixed": "#002113",
+                      "on-primary-container": "#eeefff",
+                      "error-container": "#ffdad6",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "background": "#faf8ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "stack-md": "16px",
+                      "container-max": "1200px",
+                      "unit": "8px",
+                      "stack-sm": "8px",
+                      "margin-desktop": "40px",
+                      "stack-lg": "32px",
+                      "margin-mobile": "20px"
+              },
+              "fontFamily": {
+                      "headline-sm": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                      "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                      "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                      "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                      "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                      "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex w-full">
+<!-- SideNavBar (from JSON) -->
+<nav class="bg-surface dark:bg-surface-dim h-screen w-64 fixed left-0 top-0 flex flex-col h-full border-r border-outline-variant dark:border-outline z-50">
+<div class="p-stack-md flex items-center gap-stack-sm border-b border-outline-variant/30">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-on-primary-fixed-variant">BuybackAdmin</span>
+</div>
+<div class="px-stack-md py-stack-sm">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Tech Trade-in HQ</p>
+</div>
+<ul class="flex-1 mt-stack-md flex flex-col gap-unit px-stack-sm">
+<li>
+<a class="flex items-center gap-stack-sm px-stack-md py-stack-sm rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors hover:bg-surface-container-high dark:hover:bg-surface-variant font-label-md text-label-md" href="#">
+<span aria-hidden="true" class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-stack-md py-stack-sm rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors hover:bg-surface-container-high dark:hover:bg-surface-variant font-label-md text-label-md" href="#">
+<span aria-hidden="true" class="material-symbols-outlined">inventory_2</span>
+                    Orders
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-stack-md py-stack-sm rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors hover:bg-surface-container-high dark:hover:bg-surface-variant font-label-md text-label-md" href="#">
+<span aria-hidden="true" class="material-symbols-outlined">payments</span>
+                    Pricing
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-stack-md py-stack-sm rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors hover:bg-surface-container-high dark:hover:bg-surface-variant font-label-md text-label-md" href="#">
+<span aria-hidden="true" class="material-symbols-outlined">devices_other</span>
+                    Devices
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-stack-sm px-stack-md py-stack-sm rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors hover:bg-surface-container-high dark:hover:bg-surface-variant font-label-md text-label-md" href="#">
+<span aria-hidden="true" class="material-symbols-outlined">account_balance_wallet</span>
+                    Payouts
+                </a>
+</li>
+<!-- Active State: Settings -->
+<li>
+<a class="flex items-center gap-stack-sm px-stack-md py-stack-sm rounded-lg text-primary dark:text-inverse-primary bg-primary-container/10 dark:bg-primary-container font-bold border-r-4 border-primary font-label-md text-label-md scale-[0.98] transition-all duration-200" href="#">
+<span aria-hidden="true" class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+<div class="p-stack-md border-t border-outline-variant/30 flex items-center gap-stack-sm">
+<img alt="Admin profile" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAakuNm7Eyg06jQmcKDJ79NIsypFGnumn40GGWGJCiNhVGjvFaOqlI4VzWfWoyGiSkzhOveKK8p62w6Bqd8dEhFjg68Q1jh-tJzXf-pAaWegjVQKJucKniqo7pUYt-Gq9FQzKg91SFr9xwBo_726jN_hnw_ifZa3VfQy3V8xZagUQ7y3aKitDcQdB_hPmaVHdB-WRSYRepXNhpcPunoHQrSoyvoJbCuWZ12X46hjThLtCxar_go4pRYOcOIYcfHrycxr0vXz5YIzto"/>
+<span class="font-label-md text-label-md text-on-surface">Admin User</span>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="ml-64 flex-1 flex flex-col min-h-screen">
+<!-- TopNavBar (from JSON) -->
+<header class="bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md full-width h-16 sticky top-0 z-40 shadow-sm dark:shadow-none flex justify-between items-center w-full px-margin-desktop">
+<div class="flex items-center gap-stack-md">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-on-surface-variant">Admin Console</span>
+</div>
+<div class="flex items-center gap-stack-md">
+<div class="relative w-64 focus-within:ring-2 focus-within:ring-primary/20 transition-shadow rounded-full">
+<span aria-hidden="true" class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low dark:bg-inverse-surface border-none rounded-full pl-10 pr-4 py-2 font-body-md text-body-md text-on-surface placeholder-on-surface-variant focus:outline-none focus:ring-0" placeholder="Search templates..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors rounded-full hover:bg-surface-container-high dark:hover:bg-surface-variant">
+<span aria-hidden="true" class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors rounded-full hover:bg-surface-container-high dark:hover:bg-surface-variant">
+<span aria-hidden="true" class="material-symbols-outlined">help_outline</span>
+</button>
+<img alt="Administrator avatar" class="w-8 h-8 rounded-full ml-stack-sm border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzb9TbX334oImbjBVVQ4SK2uKZqR5sI1On4QXdhGf672ps-hY5Wjz_pqSkQCgpk-HhT5cKs6TscLyO4Gny011j0McoOtHy-FsXyUNA0CsWPmh_UiP_q5qq1dU8mVFWvbKiVXBw-HoldtZn2LrpGw6siLP7i8vDFhMG9NG5fETob-Ld6hHrgwhFcQ4Qm6vhmdnEwe3bBjUHlCEQ09NgXZR6fvoQqLVVANQ3vnONr6ZW_CZreoEh2Eetd-fHiR_7esxaGN3Kpvv-GTc"/>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="mb-stack-lg flex justify-between items-end">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-background mb-unit">Email Notifications Settings</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage transactional email templates for CRM automation.</p>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Sidebar List of Templates -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-stack-sm">
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/20 overflow-hidden">
+<div class="p-stack-md border-b border-outline-variant/20 bg-surface-container-low/50">
+<h2 class="font-label-md text-label-md text-on-surface">Transactional Templates</h2>
+</div>
+<ul class="flex flex-col">
+<!-- Active Item -->
+<li>
+<button class="w-full text-left px-stack-md py-stack-md border-l-4 border-primary bg-primary-container/5 hover:bg-primary-container/10 transition-colors flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">Order Confirmation</span>
+<span aria-hidden="true" class="material-symbols-outlined text-primary text-sm">chevron_right</span>
+</button>
+</li>
+<li>
+<button class="w-full text-left px-stack-md py-stack-md border-l-4 border-transparent hover:bg-surface-container transition-colors flex items-center justify-between border-t border-outline-variant/10">
+<span class="font-body-md text-body-md text-on-surface-variant">Shipping Label Generated</span>
+</button>
+</li>
+<li>
+<button class="w-full text-left px-stack-md py-stack-md border-l-4 border-transparent hover:bg-surface-container transition-colors flex items-center justify-between border-t border-outline-variant/10">
+<span class="font-body-md text-body-md text-on-surface-variant">Device Received</span>
+</button>
+</li>
+<li>
+<button class="w-full text-left px-stack-md py-stack-md border-l-4 border-transparent hover:bg-surface-container transition-colors flex items-center justify-between border-t border-outline-variant/10">
+<span class="font-body-md text-body-md text-on-surface-variant">Revised Offer Needs Approval</span>
+</button>
+</li>
+<li>
+<button class="w-full text-left px-stack-md py-stack-md border-l-4 border-transparent hover:bg-surface-container transition-colors flex items-center justify-between border-t border-outline-variant/10">
+<span class="font-body-md text-body-md text-on-surface-variant">Payment Initiated</span>
+</button>
+</li>
+</ul>
+</div>
+</div>
+<!-- Editor Area -->
+<div class="col-span-12 lg:col-span-8">
+<div class="bg-surface-container-lowest rounded-[24px] shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/20 p-stack-lg">
+<div class="flex justify-between items-center mb-stack-md border-b border-outline-variant/20 pb-stack-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Edit: Order Confirmation</h2>
+<div class="flex items-center gap-unit">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active</span>
+</div>
+</div>
+<form class="flex flex-col gap-stack-lg">
+<!-- Subject Line -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-md text-label-md text-on-surface" for="subject-line">Subject Line</label>
+<input class="w-full bg-surface-bright border border-outline-variant rounded-lg px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="subject-line" type="text" value="Order {{order_id}} Confirmed - Next Steps"/>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Available variables: {{order_id}}, {{customer_name}}, {{device_name}}</p>
+</div>
+<!-- Rich Text Editor Placeholder -->
+<div class="flex flex-col gap-unit">
+<label class="font-label-md text-label-md text-on-surface">Message Body</label>
+<div class="border border-outline-variant rounded-lg overflow-hidden flex flex-col focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+<!-- Toolbar -->
+<div class="bg-surface-container-low border-b border-outline-variant px-3 py-2 flex items-center gap-2 flex-wrap">
+<button class="p-1 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">format_bold</span></button>
+<button class="p-1 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">format_italic</span></button>
+<button class="p-1 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">format_underlined</span></button>
+<div class="w-px h-5 bg-outline-variant/50 mx-1"></div>
+<button class="p-1 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">format_list_bulleted</span></button>
+<button class="p-1 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" type="button"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">link</span></button>
+<div class="w-px h-5 bg-outline-variant/50 mx-1"></div>
+<button class="text-xs font-label-sm px-2 py-1 bg-surface border border-outline-variant rounded text-on-surface-variant hover:text-primary transition-colors" type="button">Insert Variable</button>
+</div>
+<!-- Text Area -->
+<textarea class="w-full bg-surface-bright border-none px-4 py-3 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-0 resize-y min-h-[200px]" rows="12">Hi {{customer_name}},
+
+Great news! We've received your order {{order_id}} for trading in your {{device_name}}.
+
+Your estimated valuation is: {{estimated_value}}.
+
+What's next?
+1. Check your email for a separate shipping label.
+2. Package your device securely.
+3. Drop it off at your nearest post office.
+
+If you have any questions, reply directly to this email.
+
+Thanks,
+The Tech Trade-in Team</textarea>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex justify-end gap-stack-md pt-stack-md border-t border-outline-variant/20 mt-4">
+<button class="px-6 py-3 rounded-[12px] font-label-md text-label-md text-on-surface-variant bg-surface hover:bg-surface-container-high border border-outline-variant transition-colors" type="button">
+                                        Send Test Email
+                                    </button>
+<button class="px-6 py-3 rounded-[12px] font-label-md text-label-md text-on-primary bg-primary hover:bg-primary-container transition-colors shadow-[0_10px_30px_rgba(15,23,42,0.08)]" type="button">
+                                        Save Template
+                                    </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

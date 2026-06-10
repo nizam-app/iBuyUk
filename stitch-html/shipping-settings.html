@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shipping Settings - BuybackAdmin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "primary": "#004ac6",
+                            "surface-container-lowest": "#ffffff",
+                            "on-tertiary-fixed": "#191c1e",
+                            "on-tertiary": "#ffffff",
+                            "surface-dim": "#d2d9f4",
+                            "surface-container-highest": "#dae2fd",
+                            "on-primary": "#ffffff",
+                            "inverse-surface": "#283044",
+                            "tertiary": "#525657",
+                            "on-surface-variant": "#434655",
+                            "surface-container-low": "#f2f3ff",
+                            "on-primary-fixed": "#00174b",
+                            "inverse-primary": "#b4c5ff",
+                            "on-error": "#ffffff",
+                            "on-background": "#131b2e",
+                            "on-primary-fixed-variant": "#003ea8",
+                            "tertiary-container": "#6b6e70",
+                            "secondary": "#006c49",
+                            "surface-container": "#eaedff",
+                            "surface": "#faf8ff",
+                            "on-secondary-fixed-variant": "#005236",
+                            "on-tertiary-container": "#eff1f3",
+                            "surface-variant": "#dae2fd",
+                            "surface-container-high": "#e2e7ff",
+                            "inverse-on-surface": "#eef0ff",
+                            "on-error-container": "#93000a",
+                            "secondary-container": "#6cf8bb",
+                            "primary-fixed": "#dbe1ff",
+                            "outline": "#737686",
+                            "secondary-fixed-dim": "#4edea3",
+                            "on-secondary": "#ffffff",
+                            "outline-variant": "#c3c6d7",
+                            "surface-tint": "#0053db",
+                            "surface-bright": "#faf8ff",
+                            "primary-container": "#2563eb",
+                            "on-tertiary-fixed-variant": "#444749",
+                            "on-surface": "#131b2e",
+                            "on-secondary-container": "#00714d",
+                            "tertiary-fixed": "#e0e3e5",
+                            "secondary-fixed": "#6ffbbe",
+                            "on-secondary-fixed": "#002113",
+                            "on-primary-container": "#eeefff",
+                            "error-container": "#ffdad6",
+                            "primary-fixed-dim": "#b4c5ff",
+                            "error": "#ba1a1a",
+                            "tertiary-fixed-dim": "#c4c7c9",
+                            "background": "#faf8ff"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "gutter": "24px",
+                            "stack-md": "16px",
+                            "container-max": "1200px",
+                            "unit": "8px",
+                            "stack-sm": "8px",
+                            "margin-desktop": "40px",
+                            "stack-lg": "32px",
+                            "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                            "headline-sm": ["Inter"],
+                            "display-lg": ["Inter"],
+                            "body-md": ["Inter"],
+                            "body-lg": ["Inter"],
+                            "label-sm": ["Inter"],
+                            "display-lg-mobile": ["Inter"],
+                            "label-md": ["Inter"],
+                            "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: theme('colors.surface');
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.outline-variant');
+            border-radius: theme('borderRadius.full');
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.outline');
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen antialiased flex">
+<!-- SideNavBar (Shared Component) -->
+<nav aria-label="Sidebar" class="h-screen w-64 fixed left-0 top-0 flex flex-col border-r border-outline-variant bg-surface">
+<!-- Brand / Header -->
+<div class="h-16 flex items-center px-6 border-b border-outline-variant">
+<span class="font-headline-md text-headline-md font-bold text-primary">BuybackAdmin</span>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                Orders
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                Pricing
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="devices_other">devices_other</span>
+                Devices
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+                Payouts
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-primary bg-primary-container/10 font-bold border-r-4 border-primary scale-[0.98] transition-all duration-200 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined fill" data-icon="settings">settings</span>
+                Settings
+            </a>
+</div>
+<!-- Bottom Subtext/Profile area placeholder -->
+<div class="p-4 border-t border-outline-variant bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-label-sm">
+                    AD
+                </div>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Tech Trade-in HQ</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Admin profile</div>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<div class="flex-1 ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar (Shared Component) -->
+<header class="full-width h-16 sticky top-0 z-40 bg-surface/80 backdrop-blur-md shadow-sm flex justify-between items-center w-full px-margin-desktop">
+<div class="flex items-center gap-4">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Admin Console</span>
+</div>
+<div class="flex items-center gap-6">
+<!-- Search -->
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container rounded-full border-none focus:ring-2 focus:ring-primary/20 text-body-md font-body-md w-64 placeholder:text-outline text-on-surface transition-shadow" placeholder="Search settings..." type="text"/>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button aria-label="Notifications" class="hover:text-primary transition-colors focus:ring-2 focus:ring-primary/20 rounded-full p-1">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button aria-label="Help" class="hover:text-primary transition-colors focus:ring-2 focus:ring-primary/20 rounded-full p-1">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<img alt="Administrator avatar" class="w-8 h-8 rounded-full border border-outline-variant ml-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIF2WVfyo0-TEg9Osqu8kdSL88V_Ik_Jn-aAhBNL2f8IV8Jq9JR627G9n5HuRFTKz6pM0pbuCj9VR8QN6a0jd1ygr9dokUIT60nEn38fBYg7Fw7mcf9PHW3ht2X669djGc1cb48NZZ9VKuAZf9o5L3lvDTfJLfkYRgxwjcbF0Tdil5Pkhe11ISyCbGp6vg56TziyG6wjY1id2LHlL4uiv7EunTkb1GWOBe4DLlct6nF_2mxp6zu4PZwI5Smbl2_z7HGrxuYejXE3M"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-container-max mx-auto w-full">
+<!-- Page Header -->
+<div class="mb-stack-lg flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-2">Shipping Integrations</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Configure your carrier API connections, default return addresses, and label generation preferences for seamless device trade-ins.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-3 rounded-xl border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-low transition-colors">Discard Changes</button>
+<button class="px-6 py-3 rounded-xl bg-primary text-on-primary font-label-md text-label-md hover:bg-primary/90 transition-colors shadow-[0_10px_30px_rgba(15,23,42,0.08)]">Save Configuration</button>
+</div>
+</div>
+<!-- Configuration Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Left Column: API Connections (Takes up 2 cols on lg) -->
+<div class="lg:col-span-2 space-y-stack-md">
+<!-- Royal Mail Card -->
+<section class="bg-surface-container-lowest rounded-[24px] p-6 shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/30">
+<div class="flex items-start justify-between mb-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-[#E11D25]/10 rounded-xl flex items-center justify-center text-[#E11D25]">
+<span class="material-symbols-outlined text-3xl" data-icon="local_shipping">local_shipping</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Royal Mail API</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary inline-block"></span> Connected &amp; Active
+                                    </p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Client ID</label>
+<input class="bg-surface px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md text-body-md text-on-surface font-mono" disabled="" type="text" value="rm_prod_8f92j***"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Client Secret</label>
+<div class="relative">
+<input class="w-full bg-surface px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md text-body-md text-on-surface font-mono" disabled="" type="password" value="************************"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex gap-3 pt-2">
+<button class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-low transition-colors text-sm">Edit Credentials</button>
+<button class="px-4 py-2 rounded-lg bg-surface-container text-primary font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center gap-2 text-sm">
+<span class="material-symbols-outlined text-sm" data-icon="sync">sync</span> Test Connection
+                                </button>
+</div>
+</div>
+</section>
+<!-- Evri Card -->
+<section class="bg-surface-container-lowest rounded-[24px] p-6 shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/30">
+<div class="flex items-start justify-between mb-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-xl flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-3xl" data-icon="box">box</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Evri API</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-outline inline-block"></span> Not Configured
+                                    </p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">API Key</label>
+<input class="bg-surface px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md text-body-md text-on-surface font-mono placeholder:text-outline-variant" placeholder="Enter Evri API Key" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Account ID</label>
+<input class="bg-surface px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md text-body-md text-on-surface font-mono placeholder:text-outline-variant" placeholder="e.g. EV-123456" type="text"/>
+</div>
+</div>
+<div class="flex gap-3 pt-2">
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary/90 transition-colors flex items-center gap-2 text-sm">
+                                    Connect Evri
+                                </button>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Preferences & Addresses -->
+<div class="space-y-stack-md">
+<!-- Label Generation Preferences -->
+<section class="bg-surface-container-lowest rounded-[24px] p-6 shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/30">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="receipt_long">receipt_long</span>
+                            Label Preferences
+                        </h3>
+<div class="space-y-4">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Default Service Level</label>
+<select class="bg-surface px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md text-body-md text-on-surface appearance-none cursor-pointer">
+<option>Royal Mail Tracked 48</option>
+<option>Royal Mail Tracked 24</option>
+<option>Evri Standard Drop-off</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Label Format</label>
+<select class="bg-surface px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md text-body-md text-on-surface appearance-none cursor-pointer">
+<option>PDF (A6 Thermal - 4x6")</option>
+<option>PDF (A4 - 4 per page)</option>
+<option>PNG (Base64)</option>
+</select>
+</div>
+<div class="pt-2">
+<label class="flex items-center gap-3 cursor-pointer">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface">Auto-generate label on valuation approval</span>
+</label>
+</div>
+</div>
+</section>
+<!-- Return Address -->
+<section class="bg-surface-container-lowest rounded-[24px] p-6 shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-outline-variant/30">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="business">business</span>
+                                Return Address
+                            </h3>
+<button class="text-primary hover:text-primary-container font-label-sm text-label-sm">Edit</button>
+</div>
+<div class="bg-surface rounded-xl p-4 border border-outline-variant/50">
+<p class="font-label-md text-label-md text-on-surface">Tech Trade-in HQ Processing Center</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 text-sm">
+                                Unit 4, Silicon Business Park<br/>
+                                Innovation Way<br/>
+                                Manchester<br/>
+                                M1 5AN<br/>
+                                United Kingdom
+                            </p>
+</div>
+<p class="font-label-sm text-label-sm text-outline mt-3 flex items-start gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="info">info</span>
+                            This address is printed on all inbound customer shipping labels.
+                        </p>
+</section>
+</div>
+</div>
+</main>
+</div>
+<script>
+        // Simple interactivity for the 'Edit Credentials' button to toggle disabled state
+        document.querySelectorAll('button').forEach(btn => {
+            if(btn.textContent.trim() === 'Edit Credentials') {
+                btn.addEventListener('click', (e) => {
+                    const card = e.target.closest('section');
+                    const inputs = card.querySelectorAll('input[type="text"], input[type="password"]');
+                    const isEditing = btn.textContent.trim() === 'Save Credentials';
+                    
+                    inputs.forEach(input => {
+                        input.disabled = isEditing;
+                        if(isEditing) {
+                            input.classList.remove('border-primary', 'bg-surface-container-lowest');
+                            input.classList.add('bg-surface');
+                        } else {
+                            input.classList.add('border-primary', 'bg-surface-container-lowest');
+                            input.classList.remove('bg-surface');
+                            inputs[0].focus();
+                        }
+                    });
+                    
+                    btn.textContent = isEditing ? 'Edit Credentials' : 'Save Credentials';
+                    if(!isEditing) {
+                        btn.classList.add('bg-primary', 'text-on-primary');
+                        btn.classList.remove('border', 'text-on-surface');
+                    } else {
+                        btn.classList.remove('bg-primary', 'text-on-primary');
+                        btn.classList.add('border', 'text-on-surface');
+                    }
+                });
+            }
+        });
+    </script>
+</body></html>

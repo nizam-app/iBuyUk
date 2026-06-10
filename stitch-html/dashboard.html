@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Console - Dashboard Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#004ac6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d2d9f4",
+                        "surface-container-highest": "#dae2fd",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#283044",
+                        "tertiary": "#525657",
+                        "on-surface-variant": "#434655",
+                        "surface-container-low": "#f2f3ff",
+                        "on-primary-fixed": "#00174b",
+                        "inverse-primary": "#b4c5ff",
+                        "on-error": "#ffffff",
+                        "on-background": "#131b2e",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary-container": "#6b6e70",
+                        "secondary": "#006c49",
+                        "surface-container": "#eaedff",
+                        "surface": "#faf8ff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-tertiary-container": "#eff1f3",
+                        "surface-variant": "#dae2fd",
+                        "surface-container-high": "#e2e7ff",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#6cf8bb",
+                        "primary-fixed": "#dbe1ff",
+                        "outline": "#737686",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c3c6d7",
+                        "surface-tint": "#0053db",
+                        "surface-bright": "#faf8ff",
+                        "primary-container": "#2563eb",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "on-surface": "#131b2e",
+                        "on-secondary-container": "#00714d",
+                        "tertiary-fixed": "#e0e3e5",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-secondary-fixed": "#002113",
+                        "on-primary-container": "#eeefff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "background": "#faf8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "stack-md": "16px",
+                        "container-max": "1200px",
+                        "unit": "8px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "40px",
+                        "stack-lg": "32px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #faf8ff;
+            color: #131b2e;
+        }
+        .soft-shadow {
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+        }
+        .hover-elevate {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .hover-elevate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        }
+    </style>
+</head>
+<body class="flex min-h-screen bg-background">
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-surface flex flex-col border-r border-outline-variant z-50 shadow-[4px_0_24px_rgba(15,23,42,0.02)]">
+<div class="p-gutter flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">recycling</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-bold text-primary">BuybackAdmin</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Tech Trade-in HQ</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto py-stack-md px-3 flex flex-col gap-1">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary bg-primary-container/10 font-bold border-r-4 border-primary hover:bg-surface-container-high transition-colors group" href="#" style="transform: scale(0.98); transition: all 200ms;">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Pricing</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">devices_other</span>
+<span class="font-label-md text-label-md">Devices</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Payouts</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<div class="p-4 border-t border-outline-variant mt-auto bg-surface-container-low">
+<div class="flex items-center gap-3">
+<img alt="Admin profile" class="w-10 h-10 rounded-full border-2 border-surface-container-highest" data-alt="A professional headshot of a business administrator. The portrait is brightly lit with a clean, modern aesthetic. The background is a soft, out-of-focus office environment. The color palette is neutral with hints of corporate blue." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa0EZDPfNDvgmzq3NnVcLRVKxge2CBIyCd6zlD3do-OW8qz0Gl8yzqnOp08vDEhULiAHbdu8Wa2ZOLD1qwKZqE2VMCzhZTqPBK0N1FcTy-EiFqXzE5SOIZtIF9tIVyTLTnGQws5g9y0B3madpNYPmE4ssndxOrhYsxv3PHSYhuVGr-88jPNe5BLIdSVJYe7hlSztKHEVk525EPF8CqwdJnO5WQMgvrCSIUe_pbVNl7M_SxihgfWgjZiMOzMyyjg4ovqcb4WfLLFOQ"/>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Admin User</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">System Admin</div>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen relative">
+<!-- TopNavBar -->
+<header class="w-full h-16 sticky top-0 z-40 bg-surface/80 backdrop-blur-md flex justify-between items-center px-margin-desktop shadow-sm border-b border-surface-container-highest">
+<div class="flex items-center gap-4">
+<!-- Search Bar -->
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="pl-10 pr-4 py-2 w-64 md:w-96 rounded-full border border-outline-variant bg-surface-container-lowest font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="Search orders, customers..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="relative text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary/20 rounded-full p-1">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary/20 rounded-full p-1">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="font-headline-sm text-headline-sm font-bold text-on-surface">Admin Console</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-margin-desktop flex-1">
+<div class="mb-stack-lg">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">Overview</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Monitor trade-in volume and pending actions.</p>
+</div>
+<!-- Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-stack-xl">
+<!-- Total Orders -->
+<div class="bg-surface-container-lowest rounded-xl p-6 soft-shadow hover-elevate border border-surface-container-highest flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+</div>
+<span class="font-label-md text-label-md text-secondary bg-secondary-container/20 px-2 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 12%
+                        </span>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Total Orders</div>
+<div class="font-display-lg-mobile text-display-lg-mobile text-on-surface">1,248</div>
+</div>
+</div>
+<!-- Pending Inspections -->
+<div class="bg-surface-container-lowest rounded-xl p-6 soft-shadow hover-elevate border border-surface-container-highest flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-full bg-surface-tint/10 flex items-center justify-center text-surface-tint">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">plumbing</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container px-2 py-1 rounded-full flex items-center gap-1">
+                            Pending
+                        </span>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Pending Inspections</div>
+<div class="font-display-lg-mobile text-display-lg-mobile text-on-surface">84</div>
+</div>
+</div>
+<!-- Revised Offers Waiting -->
+<div class="bg-surface-container-lowest rounded-xl p-6 soft-shadow hover-elevate border border-surface-container-highest flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-error-container/30 rounded-full blur-xl"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="w-12 h-12 rounded-full bg-error-container/50 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<span class="font-label-md text-label-md text-error bg-error-container/20 px-2 py-1 rounded-full flex items-center gap-1">
+                            Needs Action
+                        </span>
+</div>
+<div class="relative z-10">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Revised Offers Waiting</div>
+<div class="font-display-lg-mobile text-display-lg-mobile text-on-surface">32</div>
+</div>
+</div>
+<!-- Total Payout (Span 2 cols on md, 1 on lg) -->
+<div class="bg-surface-container-lowest rounded-xl p-6 soft-shadow hover-elevate border border-surface-container-highest flex flex-col justify-between md:col-span-2 lg:col-span-1 bg-gradient-to-br from-surface-container-lowest to-surface-container-low">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Total Estimated Payout</div>
+<div class="font-display-lg-mobile text-display-lg-mobile text-on-surface">£42,850</div>
+</div>
+</div>
+</div>
+<!-- Recent Orders Table Section -->
+<div class="bg-surface-container-lowest rounded-[24px] soft-shadow border border-surface-container-highest overflow-hidden">
+<div class="p-6 border-b border-surface-container-highest flex justify-between items-center bg-surface-bright">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent Orders</h2>
+<button class="font-label-md text-label-md text-primary hover:text-primary-fixed-variant transition-colors flex items-center gap-1">
+                        View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold border-b border-outline-variant">Order ID</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold border-b border-outline-variant">Customer</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold border-b border-outline-variant">Device</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold border-b border-outline-variant">Quote</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold border-b border-outline-variant">Status</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold border-b border-outline-variant">Date</th>
+<th class="py-4 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold border-b border-outline-variant text-right">Action</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md divide-y divide-surface-container-highest bg-surface-container-lowest">
+<!-- Row 1: Pending Inspection -->
+<tr class="hover:bg-surface/50 transition-colors group">
+<td class="py-4 px-6 text-on-surface font-medium">#ORD-8923</td>
+<td class="py-4 px-6 text-on-surface-variant">Sarah Jenkins</td>
+<td class="py-4 px-6 text-on-surface font-medium">iPhone 15 Pro Max</td>
+<td class="py-4 px-6 text-on-surface">£850.00</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-tint/10 text-surface-tint border border-surface-tint/20">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-tint"></span>
+                                        Pending Inspection
+                                    </span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Oct 24, 2023</td>
+<td class="py-4 px-6 text-right">
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-fixed-variant transition-colors shadow-sm">Review</button>
+</td>
+</tr>
+<!-- Row 2: Revised Offer -->
+<tr class="hover:bg-surface/50 transition-colors group bg-error-container/5 border-l-4 border-l-error">
+<td class="py-4 px-6 text-on-surface font-medium">#ORD-8922</td>
+<td class="py-4 px-6 text-on-surface-variant">Marcus Thorne</td>
+<td class="py-4 px-6 text-on-surface font-medium">Samsung Galaxy S23 Ultra</td>
+<td class="py-4 px-6 text-on-surface line-through text-on-surface-variant">£620.00</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-sm text-label-sm bg-error-container/30 text-error border border-error/20">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                        Revised Offer Sent
+                                    </span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Oct 24, 2023</td>
+<td class="py-4 px-6 text-right">
+<button class="px-4 py-2 bg-surface-container text-primary border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high transition-colors">Details</button>
+</td>
+</tr>
+<!-- Row 3: Paid -->
+<tr class="hover:bg-surface/50 transition-colors group">
+<td class="py-4 px-6 text-on-surface font-medium">#ORD-8915</td>
+<td class="py-4 px-6 text-on-surface-variant">Emily Chen</td>
+<td class="py-4 px-6 text-on-surface font-medium">iPad Pro 12.9" (M2)</td>
+<td class="py-4 px-6 text-on-surface">£710.00</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-sm text-label-sm bg-secondary-container/20 text-secondary border border-secondary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                        Paid
+                                    </span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Oct 23, 2023</td>
+<td class="py-4 px-6 text-right">
+<button class="px-4 py-2 bg-surface-container text-primary border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high transition-colors">Receipt</button>
+</td>
+</tr>
+<!-- Row 4: Awaiting Device -->
+<tr class="hover:bg-surface/50 transition-colors group">
+<td class="py-4 px-6 text-on-surface font-medium">#ORD-8910</td>
+<td class="py-4 px-6 text-on-surface-variant">David Wilson</td>
+<td class="py-4 px-6 text-on-surface font-medium">MacBook Air M1</td>
+<td class="py-4 px-6 text-on-surface">£450.00</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant border border-outline-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                                        Awaiting Device
+                                    </span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Oct 22, 2023</td>
+<td class="py-4 px-6 text-right">
+<button class="px-4 py-2 bg-surface-container text-primary border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high transition-colors">Track</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Track Your Buyback Order - Re-Trade UK</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#131b2e",
+                        "primary": "#004ac6",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-container-low": "#f2f3ff",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e2e7ff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "inverse-surface": "#283044",
+                        "surface": "#faf8ff",
+                        "tertiary-fixed": "#e0e3e5",
+                        "tertiary": "#525657",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "error-container": "#ffdad6",
+                        "secondary": "#006c49",
+                        "on-secondary-container": "#00714d",
+                        "surface-container": "#eaedff",
+                        "outline": "#737686",
+                        "surface-variant": "#dae2fd",
+                        "surface-bright": "#faf8ff",
+                        "outline-variant": "#c3c6d7",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#131b2e",
+                        "primary-container": "#2563eb",
+                        "inverse-primary": "#b4c5ff",
+                        "background": "#faf8ff",
+                        "on-primary-fixed": "#00174b",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#eeefff",
+                        "surface-dim": "#d2d9f4",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-secondary-fixed": "#002113",
+                        "primary-fixed": "#dbe1ff",
+                        "tertiary-container": "#6b6e70",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "surface-tint": "#0053db",
+                        "on-surface-variant": "#434655",
+                        "secondary-fixed-dim": "#4edea3",
+                        "secondary-container": "#6cf8bb",
+                        "surface-container-highest": "#dae2fd",
+                        "on-tertiary-container": "#eff1f3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "unit": "8px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "margin-mobile": "20px",
+                        "container-max": "1200px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .timeline-line {
+            width: 2px;
+            background-color: #c3c6d7; /* outline-variant */
+            position: absolute;
+            left: 23px; /* 48px/2 - 1px */
+            top: 48px;
+            bottom: -16px;
+            z-index: 0;
+        }
+        .timeline-item:last-child .timeline-line {
+            display: none;
+        }
+        .timeline-icon-container {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-surface-container-lowest shadow-sm docked full-width top-0 sticky top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 bg-white">
+<div class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed-dim">
+            Re-Trade UK
+        </div>
+<nav class="hidden md:flex space-x-gutter">
+<a class="text-on-surface-variant font-medium text-label-md font-label-md hover:text-primary transition-colors duration-200" href="#">How it Works</a>
+<a class="text-on-surface-variant font-medium text-label-md font-label-md hover:text-primary transition-colors duration-200" href="#">Pricing</a>
+<a class="text-on-surface-variant font-medium text-label-md font-label-md hover:text-primary transition-colors duration-200" href="#">Reviews</a>
+<a class="text-on-surface-variant font-medium text-label-md font-label-md hover:text-primary transition-colors duration-200" href="#">Support</a>
+</nav>
+<div class="flex items-center space-x-4">
+<button aria-label="account_circle" class="text-primary dark:text-primary-fixed-dim hover:text-primary transition-colors duration-200 opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="account_circle" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg md:py-stack-xl">
+<div class="mb-stack-lg">
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg-mobile md:font-display-lg text-on-background">
+                Track Your Buyback Order
+            </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant mt-stack-sm">
+                Order #102938475
+            </p>
+</div>
+<div class="flex flex-col lg:flex-row gap-stack-lg lg:gap-gutter">
+<!-- Left Column: Timeline -->
+<div class="flex-grow lg:w-2/3 bg-surface-container-lowest rounded-[24px] p-stack-lg shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-surface-container">
+<h2 class="text-headline-sm font-headline-sm text-on-background mb-stack-lg">Order Status</h2>
+<div class="relative">
+<!-- Step 1: Submitted (Done) -->
+<div class="timeline-item flex relative pb-stack-lg">
+<div class="timeline-line bg-primary"></div>
+<div class="timeline-icon-container bg-primary text-on-primary shadow-[0_10px_30px_rgba(15,23,42,0.08)]">
+<span class="material-symbols-outlined" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="ml-stack-md pt-3">
+<h3 class="text-label-md font-label-md text-on-background">Order Submitted</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">We've received your buyback request for the iPhone 14 Pro.</p>
+<span class="text-label-sm font-label-sm text-outline mt-2 block">Oct 24, 2023, 09:41 AM</span>
+</div>
+</div>
+<!-- Step 2: Label Sent (Done) -->
+<div class="timeline-item flex relative pb-stack-lg">
+<div class="timeline-line bg-primary"></div>
+<div class="timeline-icon-container bg-primary text-on-primary shadow-[0_10px_30px_rgba(15,23,42,0.08)]">
+<span class="material-symbols-outlined" data-icon="mark_email_read" data-weight="fill" style="font-variation-settings: 'FILL' 1;">mark_email_read</span>
+</div>
+<div class="ml-stack-md pt-3">
+<h3 class="text-label-md font-label-md text-on-background">Shipping Label Sent</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Your free Royal Mail shipping label has been emailed to you.</p>
+<span class="text-label-sm font-label-sm text-outline mt-2 block">Oct 24, 2023, 09:45 AM</span>
+</div>
+</div>
+<!-- Step 3: Shipped (In Progress) -->
+<div class="timeline-item flex relative pb-stack-lg">
+<div class="timeline-line"></div>
+<div class="timeline-icon-container bg-surface-container-high border-2 border-primary text-primary">
+<span class="material-symbols-outlined" data-icon="local_shipping" data-weight="fill" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<div class="ml-stack-md pt-3">
+<h3 class="text-label-md font-label-md text-primary">Device Shipped</h3>
+<p class="text-body-md font-body-md text-on-background mt-1 font-medium">Your package is currently in transit to our facility.</p>
+<span class="text-label-sm font-label-sm text-primary mt-2 block">In Transit</span>
+</div>
+</div>
+<!-- Step 4: Received -->
+<div class="timeline-item flex relative pb-stack-lg opacity-50">
+<div class="timeline-line"></div>
+<div class="timeline-icon-container bg-surface-container text-outline">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+</div>
+<div class="ml-stack-md pt-3">
+<h3 class="text-label-md font-label-md text-on-background">Device Received</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Pending arrival at our processing center.</p>
+</div>
+</div>
+<!-- Step 5: Inspected -->
+<div class="timeline-item flex relative pb-stack-lg opacity-50">
+<div class="timeline-line"></div>
+<div class="timeline-icon-container bg-surface-container text-outline">
+<span class="material-symbols-outlined" data-icon="plumbing">plumbing</span>
+</div>
+<div class="ml-stack-md pt-3">
+<h3 class="text-label-md font-label-md text-on-background">Inspected</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Our technicians will verify the condition of your device.</p>
+</div>
+</div>
+<!-- Step 6: Paid -->
+<div class="timeline-item flex relative opacity-50">
+<div class="timeline-line"></div>
+<div class="timeline-icon-container bg-surface-container text-outline">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+<div class="ml-stack-md pt-3">
+<h3 class="text-label-md font-label-md text-on-background">Payment Issued</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Funds will be transferred via your selected payment method.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Order Summary Sidebar -->
+<div class="lg:w-1/3 space-y-stack-md">
+<div class="bg-surface-container-lowest rounded-[24px] p-stack-lg shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-surface-container">
+<h2 class="text-headline-sm font-headline-sm text-on-background mb-stack-md flex items-center">
+<span class="material-symbols-outlined mr-2" data-icon="receipt_long">receipt_long</span>
+                        Order Summary
+                    </h2>
+<div class="space-y-4">
+<div class="flex justify-between border-b border-surface-container pb-4">
+<span class="text-body-md font-body-md text-on-surface-variant">Device</span>
+<span class="text-body-md font-body-md text-on-background font-semibold">iPhone 14 Pro</span>
+</div>
+<div class="flex justify-between border-b border-surface-container pb-4">
+<span class="text-body-md font-body-md text-on-surface-variant">Estimated Offer</span>
+<span class="text-body-md font-body-md text-secondary font-bold text-lg">£160</span>
+</div>
+<div class="flex justify-between border-b border-surface-container pb-4">
+<span class="text-body-md font-body-md text-on-surface-variant">Customer</span>
+<span class="text-body-md font-body-md text-on-background">Jane Doe</span>
+</div>
+<div class="flex flex-col pt-2">
+<span class="text-label-sm font-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Tracking Number</span>
+<div class="flex items-center justify-between bg-surface-container-low p-3 rounded-lg border border-surface-container-high">
+<span class="text-body-md font-body-md text-on-background font-mono tracking-wide">GB123456789RM</span>
+<button aria-label="Copy Tracking Number" class="text-primary hover:text-on-primary-fixed-variant transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="content_copy">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-[24px] p-stack-lg shadow-[0_4px_20px_rgba(15,23,42,0.05)] border border-surface-container flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined text-3xl" data-icon="support_agent">support_agent</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-background mb-2">Need Help?</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-4">Our support team is available Monday to Friday, 9am - 5pm.</p>
+<button class="w-full py-3 px-6 bg-surface-container-high text-primary rounded-lg font-label-md text-label-md hover:bg-surface-variant transition-colors">
+                        Contact Support
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-on-background dark:bg-on-background w-full px-margin-mobile md:px-margin-desktop py-stack-lg flex flex-col md:flex-row justify-between items-center text-center md:text-left mt-auto">
+<div class="text-headline-sm font-headline-sm font-bold text-white mb-4 md:mb-0">
+            Re-Trade UK
+        </div>
+<div class="text-body-md font-body-md text-surface-variant font-normal mb-4 md:mb-0">
+            © 2024 Re-Trade UK. Registered in England &amp; Wales.
+        </div>
+<nav class="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-2">
+<a class="text-surface-variant font-normal text-label-sm font-label-sm hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="text-surface-variant font-normal text-label-sm font-label-sm hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="text-surface-variant font-normal text-label-sm font-label-sm hover:text-white transition-colors" href="#">Cookie Settings</a>
+<a class="text-surface-variant font-normal text-label-sm font-label-sm hover:text-white transition-colors" href="#">Recycling Policy</a>
+</nav>
+</footer>
+</body></html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Condition Selection - Re-Tech UK</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#002113",
+                        "surface-tint": "#0053db",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#dbe1ff",
+                        "primary": "#004ac6",
+                        "surface-dim": "#d2d9f4",
+                        "secondary-fixed-dim": "#4edea3",
+                        "secondary-container": "#6cf8bb",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "surface": "#faf8ff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-tertiary-fixed": "#191c1e",
+                        "tertiary-fixed": "#e0e3e5",
+                        "surface-variant": "#dae2fd",
+                        "on-surface": "#131b2e",
+                        "background": "#faf8ff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-low": "#f2f3ff",
+                        "secondary": "#006c49",
+                        "tertiary-container": "#6b6e70",
+                        "inverse-primary": "#b4c5ff",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary-container": "#2563eb",
+                        "outline": "#737686",
+                        "inverse-surface": "#283044",
+                        "on-tertiary-container": "#eff1f3",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#c3c6d7",
+                        "tertiary": "#525657",
+                        "surface-container-highest": "#dae2fd",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-error": "#ffffff",
+                        "surface-container": "#eaedff",
+                        "on-secondary-container": "#00714d",
+                        "on-surface-variant": "#434655",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "surface-bright": "#faf8ff",
+                        "on-primary-fixed": "#00174b",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "error-container": "#ffdad6",
+                        "on-background": "#131b2e",
+                        "on-primary-container": "#eeefff",
+                        "surface-container-high": "#e2e7ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "stack-md": "16px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "40px",
+                        "unit": "8px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 bg-surface shadow-sm">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<img alt="Re-Tech UK" class="h-8 w-auto object-contain" src="data:image/png;base64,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"/>
+<span class="font-headline-md text-headline-md font-bold text-primary hidden sm:block">Re-Tech UK</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md active:scale-95 transition-transform duration-200" href="#">How it Works</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md active:scale-95 transition-transform duration-200" href="#">Reviews</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md active:scale-95 transition-transform duration-200" href="#">Help</a>
+</nav>
+<div>
+<a class="font-label-md text-label-md text-primary font-bold hover:underline active:scale-95 transition-transform duration-200" href="#">Track My Order</a>
+</div>
+</div>
+<!-- Progress Indicator -->
+<div class="w-full bg-surface-container-high h-1">
+<div class="bg-primary h-full w-2/4"></div> <!-- 2nd step active -->
+</div>
+</header>
+<div class="flex-grow flex w-full max-w-container-max mx-auto">
+<!-- SideNavBar (Hidden on Mobile) -->
+<nav class="hidden md:flex flex-col bg-surface h-[calc(100vh-80px)] w-64 fixed left-0 top-[80px] p-stack-md shadow-md z-40">
+<div class="mb-stack-lg mt-stack-md">
+<h2 class="font-headline-sm text-headline-sm text-primary">Valuation Progress</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Complete all steps for your quote</p>
+</div>
+<ul class="flex flex-col gap-2">
+<li>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all duration-300 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-lg">smartphone</span>
+                        Identify
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 rounded-lg bg-primary-container text-on-primary-container font-bold transition-all duration-300 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">rule</span>
+                        Condition
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all duration-300 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-lg">info</span>
+                        Details
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all duration-300 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-lg">payments</span>
+                        Payment
+                    </a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-grow p-margin-mobile md:p-margin-desktop md:ml-64 flex flex-col items-center">
+<div class="w-full max-w-2xl mt-stack-lg md:mt-stack-xl">
+<div class="text-center mb-stack-lg">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-stack-sm">What condition is your iPhone in?</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Select the condition that best matches your device to get an accurate quote.</p>
+</div>
+<!-- Condition Cards -->
+<div class="flex flex-col gap-stack-md mb-stack-lg">
+<!-- Excellent Card -->
+<label class="group relative bg-surface-container-lowest border border-outline-variant rounded-[24px] p-gutter cursor-pointer hover:border-primary transition-colors flex items-start gap-4 shadow-[0_4px_20px_rgba(15,23,42,0.05)]">
+<input class="peer sr-only" name="condition" type="radio" value="excellent"/>
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center peer-checked:border-primary peer-checked:bg-primary transition-colors mt-1 shrink-0">
+<span class="material-symbols-outlined text-on-primary text-[16px] opacity-0 peer-checked:opacity-100" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1 flex items-center gap-2">
+                                Excellent
+                                <span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">No visible scratches, fully working, no cracks or damage, battery health usually 80%+.</p>
+</div>
+<div class="absolute inset-0 border-2 border-transparent rounded-[24px] peer-checked:border-primary pointer-events-none transition-colors"></div>
+<div class="absolute inset-0 bg-primary/5 rounded-[24px] opacity-0 peer-checked:opacity-100 pointer-events-none transition-opacity"></div>
+</label>
+<!-- Fair Card -->
+<label class="group relative bg-surface-container-lowest border border-outline-variant rounded-[24px] p-gutter cursor-pointer hover:border-primary transition-colors flex items-start gap-4 shadow-[0_4px_20px_rgba(15,23,42,0.05)]">
+<input checked="" class="peer sr-only" name="condition" type="radio" value="fair"/>
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center peer-checked:border-primary peer-checked:bg-primary transition-colors mt-1 shrink-0">
+<span class="material-symbols-outlined text-on-primary text-[16px] opacity-0 peer-checked:opacity-100" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1 flex items-center gap-2">
+                                Fair
+                                <span class="material-symbols-outlined text-primary-fixed-dim text-[20px]" style="font-variation-settings: 'FILL' 1;">thumb_up</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Light scratches or signs of use, no cracks, fully working, battery health usually 70%+.</p>
+</div>
+<div class="absolute inset-0 border-2 border-transparent rounded-[24px] peer-checked:border-primary pointer-events-none transition-colors"></div>
+<div class="absolute inset-0 bg-primary/5 rounded-[24px] opacity-0 peer-checked:opacity-100 pointer-events-none transition-opacity"></div>
+</label>
+<!-- Poor Card -->
+<label class="group relative bg-surface-container-lowest border border-outline-variant rounded-[24px] p-gutter cursor-pointer hover:border-primary transition-colors flex items-start gap-4 shadow-[0_4px_20px_rgba(15,23,42,0.05)]">
+<input class="peer sr-only" name="condition" type="radio" value="poor"/>
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center peer-checked:border-primary peer-checked:bg-primary transition-colors mt-1 shrink-0">
+<span class="material-symbols-outlined text-on-primary text-[16px] opacity-0 peer-checked:opacity-100" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1 flex items-center gap-2">
+                                Poor
+                                <span class="material-symbols-outlined text-tertiary text-[20px]" style="font-variation-settings: 'FILL' 1;">build</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Cracked screen/back glass, heavy wear, or possible functional issues, but still powers on.</p>
+</div>
+<div class="absolute inset-0 border-2 border-transparent rounded-[24px] peer-checked:border-primary pointer-events-none transition-colors"></div>
+<div class="absolute inset-0 bg-primary/5 rounded-[24px] opacity-0 peer-checked:opacity-100 pointer-events-none transition-opacity"></div>
+</label>
+</div>
+<!-- Reassurance Info -->
+<div class="flex items-start gap-3 bg-surface-container-low p-stack-md rounded-xl mb-stack-xl">
+<span class="material-symbols-outlined text-primary mt-0.5">verified_user</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+<strong>Don’t worry</strong> — if the condition changes after inspection, we’ll send a revised offer. You can accept it or request your device back.
+                    </p>
+</div>
+<!-- Actions -->
+<div class="flex justify-between items-center sticky bottom-0 md:static bg-background/95 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none p-4 md:p-0 -mx-margin-mobile md:mx-0 border-t border-outline-variant md:border-none z-10 shadow-[0_-10px_30px_rgba(15,23,42,0.08)] md:shadow-none">
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-6 py-4 rounded-lg transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">arrow_back</span>
+                        Back
+                    </button>
+<button class="bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-label-md text-label-md px-[24px] py-[16px] rounded-[12px] shadow-[0_10px_30px_rgba(15,23,42,0.08)] transition-all flex items-center gap-2 active:scale-95">
+                        Continue
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full mt-auto border-t border-outline-variant">
+<div class="w-full px-margin-mobile md:px-margin-desktop py-stack-lg max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-stack-md">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Re-Tech UK</span>
+</div>
+<nav class="flex flex-wrap justify-center gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant hover:underline transition-all cursor-pointer" href="#">FAQ</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:underline transition-all cursor-pointer" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:underline transition-all cursor-pointer" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:underline transition-all cursor-pointer" href="#">Contact Us</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:underline transition-all cursor-pointer" href="#">About Us</a>
+</nav>
+<div class="font-body-md text-body-md text-on-surface-variant text-center md:text-right">
+                © 2024 Re-Tech UK Limited. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>
